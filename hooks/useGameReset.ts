@@ -5,7 +5,7 @@ import { Fighter } from '../game/classes/Fighter';
 import { Projectile } from '../game/classes/Projectile';
 import { Particle } from '../game/classes/Particle';
 import { generateCity } from '../game/utils';
-import { SCENE_WIDTH } from '../game/constants';
+import { SCENE_WIDTH, GROUND_Y } from '../game/constants';
 
 interface GameResetProps {
     status: GameStatus;
@@ -43,8 +43,8 @@ export function useGameReset({
     setEnemyStats
 }: GameResetProps) {
     const resetGame = () => {
-        playerRef.current = new Fighter(200, 0, '#22d3ee', true);
-        enemyRef.current = new Fighter(SCENE_WIDTH - 600, 0, '#ef4444', false);
+        playerRef.current = new Fighter(200, GROUND_Y, '#22d3ee', true);
+        enemyRef.current = new Fighter(SCENE_WIDTH - 600, GROUND_Y, '#ef4444', false);
         projectilesRef.current = [];
         particlesRef.current = [];
         cameraRef.current = { x: 0, y: 0, shake: 0, zoom: 1, glitch: 0 };

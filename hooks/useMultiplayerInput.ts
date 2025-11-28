@@ -98,7 +98,7 @@ export function useMultiplayerInput({
                     const myState = state.p2;      // Client's fighter (P2 in host's game)
                     const opponentState = state.p1; // Host's fighter (P1 in host's game)
 
-                    // Update player (client's own fighter)
+                    // Update player (client's own fighter) - Client is P2, should be red
                     playerRef.current.position.x = myState.x;
                     playerRef.current.position.y = myState.y;
                     playerRef.current.state = myState.state as FighterState;
@@ -108,9 +108,9 @@ export function useMultiplayerInput({
                     playerRef.current.energy = myState.energy;
                     playerRef.current.direction = myState.direction || 1;
                     playerRef.current.chargeFrames = myState.chargeFrames;
-                    playerRef.current.color = '#22d3ee'; // Client sees themselves as cyan
+                    playerRef.current.color = '#ef4444'; // Client (P2) should be red
 
-                    // Update enemy (host's fighter)
+                    // Update enemy (host's fighter) - Host is P1, should be blue
                     enemyRef.current.position.x = opponentState.x;
                     enemyRef.current.position.y = opponentState.y;
                     enemyRef.current.state = opponentState.state as FighterState;
@@ -120,7 +120,7 @@ export function useMultiplayerInput({
                     enemyRef.current.energy = opponentState.energy;
                     enemyRef.current.direction = opponentState.direction || -1;
                     enemyRef.current.chargeFrames = opponentState.chargeFrames;
-                    enemyRef.current.color = '#ef4444'; // Client sees opponent as red
+                    enemyRef.current.color = '#22d3ee'; // Host (P1) should be blue
 
                     // Sync Camera
                     cameraRef.current = { ...cameraRef.current, ...state.camera };
@@ -147,6 +147,15 @@ export function useMultiplayerInput({
                         proj.active = p.active;
                         return proj;
                     });
+
+                    // 处理游戏结束状态
+                    if (state.gameOver) {
+                        // 触发游戏结束逻辑
+                        const gameOverEvent = new CustomEvent('gameOverFromHost', {
+                            detail: state.gameOver
+                        });
+                        window.dispatchEvent(gameOverEvent);
+                    }
                 }
             });
         }

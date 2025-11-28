@@ -170,7 +170,7 @@ export default function App() {
 
             {/* --- HUD LAYER (Visible when PLAYING, PAUSED, GAME OVER) --- */}
             {status !== GameStatus.MENU && status !== GameStatus.STAGE_SELECTION && status !== GameStatus.MULTIPLAYER_LOBBY && (
-                <HUD playerStats={playerStats} enemyStats={enemyStats} />
+                <HUD playerStats={playerStats} enemyStats={enemyStats} gameMode={gameMode} isHost={isHost} />
             )}
 
             {/* --- HOME PAGE OVERLAY --- */}

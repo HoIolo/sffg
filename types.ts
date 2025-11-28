@@ -22,6 +22,7 @@ export interface NetworkGameState {
   camera: { x: number, y: number, zoom: number };
   clash: BeamClashState;
   cinematic: { active: boolean, phase: string, timer: number, text: string, owner: string };
+  gameOver?: { winner: 'p1' | 'p2'; playerHealthRemaining: number; durationSeconds: number; maxCombo: number };
 }
 
 export enum GameStage {

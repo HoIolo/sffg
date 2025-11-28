@@ -1,6 +1,6 @@
 import { io, Socket } from 'socket.io-client';
 
-const SERVER_URL = 'http://localhost:3001';
+const SERVER_URL = 'http://localhost:3003';
 
 class MultiplayerService {
     public socket: Socket | null = null;
@@ -61,6 +61,12 @@ class MultiplayerService {
         }
     }
 
+    onSendInitialState(callback: (data: { roomId: string }) => void) {
+        if (this.socket) {
+            this.socket.on('send_initial_state', callback);
+        }
+    }
+
     onPlayerJoined(callback: (playerId: string) => void) {
         if (this.socket) {
             this.socket.on('player_joined', callback);
@@ -75,7 +81,7 @@ class MultiplayerService {
 
     sendGameState(state: any) {
         if (this.socket && this.roomId && this.isHost) {
-            this.socket.emit('game_state', { roomId: this.roomId, state });
+            this.socket.emit('game_state', { roomId: this.roomId, state: state });
         }
     }
 
