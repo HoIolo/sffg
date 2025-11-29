@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  game-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shadow-fighter-game
+    ports:
+      - "6000:6000"  # 前端应用端口
+      - "6003:6003"  # Socket.io服务器端口
+    environment:
+      - NODE_ENV=production
+      - PORT=6000
+      - SOCKET_PORT=6003
+    restart: unless-stopped
+    networks:
+      - game-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  game-network:
+    driver: bridge
